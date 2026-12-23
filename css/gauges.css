@@ -1,0 +1,167 @@
+.page-hero {
+  padding: 7rem 0 1.5rem;
+}
+
+.level-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.level-options label {
+  min-width: 5rem;
+  padding: .6rem 1rem;
+  font-weight: 700;
+}
+
+.info-card svg:not([hidden]) {
+  display: block;
+  width: min(100%, 270px);
+  margin: auto;
+}
+
+.track {
+  fill: none;
+  stroke: var(--rgc-accent);
+  stroke-width: 22;
+  stroke-linecap: round;
+}
+
+.scale {
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: currentColor;
+  font: 600 13px var(--rgc-display-font);
+}
+
+.needle {
+  fill: var(--rgc-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .needle {
+    transition: transform .45s ease;
+  }
+}
+
+@media (max-width: 575px) {
+  .level-options label {
+    min-width: 0;
+    padding: .6rem .45rem;
+  }
+
+  .info-card {
+    padding: 1rem .4rem;
+  }
+
+  .info-card h2 {
+    font-size: 1rem;
+  }
+
+  .info-card p:last-child {
+    font-size: .95rem;
+  }
+}
+
+.weight-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.weight-example {
+  margin: 0;
+  padding: clamp(.85rem, 2vw, 1.5rem);
+  background: var(--rgc-neutral-light);
+  border: 1px solid var(--rgc-accent);
+  border-radius: .75rem;
+}
+
+.weight-example figcaption,
+.weight-parts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.weight-example figcaption {
+  font: 700 1.2rem var(--rgc-display-font);
+}
+
+.weight-example figcaption span {
+  font: 600 1rem var(--rgc-body-font);
+}
+
+.weight-example figcaption strong {
+  font: 700 1.45rem var(--rgc-display-font);
+  color: var(--rgc-primary);
+}
+
+.weight-bar {
+  display: flex;
+  gap: 3px;
+  height: 1.5rem;
+  margin: 1rem 0 .75rem;
+  border-radius: .4rem;
+  overflow: hidden;
+}
+
+.weight-bar span,
+.weight-parts span::before {
+  background: var(--rgc-secondary);
+}
+
+.weight-bar span:last-child,
+.weight-parts span:last-child::before {
+  background: var(--rgc-primary);
+}
+
+.weight-parts span::before {
+  content: "";
+  display: inline-block;
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  margin-right: .35rem;
+}
+
+.weight-parts strong {
+  display: block;
+  font: 600 1.15rem var(--rgc-display-font);
+  margin-left: 1rem;
+}
+
+.weight-parts b {
+  font-size: 1.4rem;
+}
+
+.nitrous-example {
+  padding: 1rem;
+  border-left: .25rem solid var(--rgc-primary);
+  background: var(--rgc-neutral-light);
+}
+
+.nitrous-equation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: end;
+  margin-top: .75rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.nitrous-equation strong,
+.nitrous-equation b {
+  display: block;
+  font: 700 clamp(1.1rem, 3vw, 1.5rem)/1.4 var(--rgc-display-font);
+}
+
+@media (max-width: 420px) {
+  .nitrous-equation {
+    font-size: .875rem;
+    text-wrap: balance;
+  }
+}

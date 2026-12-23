@@ -19,12 +19,13 @@ only; published HTTP/HTTPS links are not rewritten. Use the local server when
 previewing with JavaScript disabled.
 
 Run `node --test tests/navigation.test.cjs` to check canonical link consistency,
-local-file preview navigation, and fragment targets across all six pages.
+local-file preview navigation, and fragment targets across all pages.
 
 ## Structure
 
 - `index.html` - homepage content
 - `medical-gas-delivery/`, `restaurant-co2-delivery/`, `veterinary-medical-gases/`, `belmed-equipment/`, and `service-areas/` - service and location pages
+- `oxygen-nitrous-gauges/` - interactive cylinder pressure guide with `css/gauges.css` and `js/gauges.js`
 - `css/site.css` - project-specific styles and Bootstrap overrides
 - `js/site.js` - mobile navigation behavior
 - `assets/` - logos, favicon, and images
