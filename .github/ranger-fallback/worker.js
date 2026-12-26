@@ -17,10 +17,13 @@ export default {
       return new Response(null, { status: 404 });
     }
     if (target.pathname.endsWith("/")) target.pathname += "index.html";
+    // Isolate the managed origin from redirects cached before the domain cutover.
+    target.search = "?origin=pages";
     let upstream;
     try {
       upstream = await fetch(target.href, {
         method: request.method,
+        cf: { cacheTtlByStatus: { "301-599": -1 } },
         redirect: "manual",
         signal: AbortSignal.timeout(8000)
       });
@@ -34,8 +37,9 @@ export default {
       result.headers.delete("set-cookie");
       return result;
     }
+    const location = upstream?.headers.get("location")?.split("?")[0];
     if (upstream?.status === 301 && !url.pathname.endsWith("/") &&
-        upstream.headers.get("location") === target.href + "/") {
+        location === target.origin + target.pathname + "/") {
       url.pathname += "/";
       return Response.redirect(url.href, 301);
     }

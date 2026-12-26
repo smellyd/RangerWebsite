@@ -13,7 +13,7 @@ done
 
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/headers" "$tmp/body"; rmdir "$tmp"' EXIT
-for path in / /oxygen-nitrous-gauges/ /sitemap.xml /robots.txt; do
+for path in / /oxygen-nitrous-gauges/ /sitemap.xml /robots.txt /css/site.css /js/gauges.js /assets/RangerGasCo.svg; do
   echo "Checking $path"
   code=$(curl -sS --max-time 20 -D "$tmp/headers" -o "$tmp/body" -w '%{http_code}' "https://rangergasco.com$path")
   [[ "$code" == 200 ]]
