@@ -1,17 +1,38 @@
 name: Check Ranger HTTPS and published release
 on:
   schedule:
-    - cron: '17 5,17 * * *'
+    - cron: '17 8 * * *'
+      timezone: 'America/New_York'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ranger-health
+  cancel-in-progress: false
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check certificate lifetime, origin, release and redirects
         run: bash .github/ranger-fallback/check.sh
+
+  notify:
+    needs: verify
+    if: always() && github.ref == 'refs/heads/main' && (needs.verify.result == 'failure' || needs.verify.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Email on failure or recovery
+        env:
+          ALERT_KEY: ${{ secrets.RANGER_HEALTH_ALERT_KEY }}
+          RESULT: ${{ needs.verify.result }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 25 --retry 2 --retry-delay 10 \
+            -H "Authorization: Bearer $ALERT_KEY" -H 'Content-Type: application/json' \
+            --data "{\"run\":\"$GITHUB_RUN_ID\",\"result\":\"$RESULT\"}" \
+            https://ranger-health-alerts.derek-b53.workers.dev/
